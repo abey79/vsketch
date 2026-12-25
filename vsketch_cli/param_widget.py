@@ -1,5 +1,6 @@
 import math
-from typing import Any, Dict, Mapping
+from collections.abc import Mapping
+from typing import Any
 
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (
@@ -199,7 +200,7 @@ class ParamsWidget(QGroupBox):
     def __init__(self, *args, **kwargs):
         super().__init__("Parameters", *args, **kwargs)
 
-        self._widgets: Dict[str, Any] = {}
+        self._widgets: dict[str, Any] = {}
 
         # layout
         self._layout = QFormLayout()

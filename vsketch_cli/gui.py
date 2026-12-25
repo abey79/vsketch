@@ -1,5 +1,4 @@
 import pathlib
-from typing import Optional
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication
@@ -9,12 +8,11 @@ from .sketch_viewer import SketchViewer
 
 
 def show(
-    path: pathlib.Path, output_dir: Optional[pathlib.Path], second_screen: bool = False
+    path: pathlib.Path, output_dir: pathlib.Path | None, second_screen: bool = False
 ) -> int:
-    if not QApplication.instance():
+    app = QApplication.instance()
+    if not isinstance(app, QApplication):
         app = QApplication()
-    else:
-        app = QApplication.instance()  # type: ignore
     app.setAttribute(Qt.ApplicationAttribute.AA_UseHighDpiPixmaps)
 
     # create widget

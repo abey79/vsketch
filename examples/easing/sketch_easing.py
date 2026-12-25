@@ -64,7 +64,7 @@ class EasingSketch(vsketch.SketchClass):
 
         vsk.stroke(5)
         vsk.text(self.mode, 0.5, -0.07, align="center", size="30pt")
-        vsk.vpype(f"color -l5 black")
+        vsk.vpype("color -l5 black")
 
     def finalize(self, vsk: vsketch.Vsketch) -> None:
         vsk.vpype("linemerge linesimplify reloop linesort")

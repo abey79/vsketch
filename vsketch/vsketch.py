@@ -4,8 +4,9 @@ import math
 import os
 import random
 import shlex
+from collections.abc import Iterable, Sequence
 from numbers import Real
-from typing import Any, Iterable, Sequence, TextIO, TypeVar, cast, overload
+from typing import Any, TextIO, TypeVar, cast, overload
 
 import numpy as np
 import vpype as vp
@@ -281,6 +282,7 @@ class Vsketch:
 
     def fill(self, c: int) -> None:
         """Set the current fill color.
+
         Args:
             c (strictly positive int): the color (e.g. layer) to use for fill
         """
@@ -804,6 +806,8 @@ class Vsketch:
             y: by default, y coordinate of the top-left corner
             w: by default, the rectangle width
             h: by default, the rectangle height (same as width if not provided)
+            *radii: corner radii, either one for all corners or four, in the same order as
+                ``tl``, ``tr``, ``br``, and ``bl``
             tl: top-left corner radius (0 if not provided)
             tr: top-right corner radius (same as tl if not provided)
             br: bottom-right corner radius (same as tr if not provided)
@@ -1022,16 +1026,17 @@ class Vsketch:
                     line = data[:, 0] + 1j * data[:, 1]
                 else:
                     raise ValueError()
-            except:
+            except Exception:
                 raise ValueError(
                     "when Y is not provided, X must contain an iterable of size 2+ sequences"
                 )
         else:
             try:
                 line = np.array(
-                    [complex(c[0], c[1]) for c in zip(x, y)], dtype=complex  # type: ignore
+                    [complex(c[0], c[1]) for c in zip(x, y)],  # type: ignore
+                    dtype=complex,
                 )
-            except:
+            except Exception:
                 raise ValueError(
                     "when both X and Y are provided, they must be sequences o float"
                 )
@@ -1040,7 +1045,7 @@ class Vsketch:
         try:
             for hole in holes:
                 hole_lines.append(np.array([complex(c[0], c[1]) for c in hole], dtype=complex))
-        except:
+        except Exception:
             raise ValueError("holes must be a sequence of sequence of 2D coordinates")
 
         if close and line[-1] != line[0]:
@@ -1498,7 +1503,7 @@ class Vsketch:
                 )
             elif format == "hpgl":
                 if device is None:
-                    raise ValueError(f"'device' must be provided")
+                    raise ValueError("'device' must be provided")
                 if paper_size is None:
                     config = vp.config_manager.get_plotter_config(device)
                     paper_config = config.paper_config_from_size(self.document.page_size)
@@ -1879,7 +1884,7 @@ class Vsketch:
         input_low = start1 + low_dead * (stop1 - start1)
         input_high = stop1 - high_dead * (stop1 - start1)
         if input_low == input_high:
-            raise ValueError(f"invalid input span")
+            raise ValueError("invalid input span")
         norm_value = np.clip((value - input_low) / (input_high - input_low), 0.0, 1.0)
 
         if mode in EASING_FUNCTIONS:

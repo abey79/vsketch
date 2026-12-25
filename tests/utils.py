@@ -1,4 +1,4 @@
-from typing import Iterable, Optional, Tuple, Union
+from collections.abc import Iterable
 
 import numpy as np
 
@@ -27,7 +27,7 @@ def length_equal(vsk: vsketch.Vsketch, length: float) -> bool:
     return bool(length is not None and np.isclose(length_, length, rtol=1e-03))
 
 
-def line_count_equal(vsk: vsketch.Vsketch, *args: Union[int, Tuple[int, int]]) -> bool:
+def line_count_equal(vsk: vsketch.Vsketch, *args: int | tuple[int, int]) -> bool:
     """Asserts that layers have the given number of path. Any number of path count can be
     passed as argument, either as single int (layer ID is then inferred or as (layer_ID, n)
     tuple.
@@ -64,8 +64,8 @@ def line_count_equal(vsk: vsketch.Vsketch, *args: Union[int, Tuple[int, int]]) -
 def line_exists(
     vsk: vsketch.Vsketch,
     line: np.ndarray,
-    layer_ids: Optional[Union[int, Iterable[int]]] = None,
-    strict: Optional[bool] = True,
+    layer_ids: int | Iterable[int] | None = None,
+    strict: bool | None = True,
 ) -> bool:
     """Asserts that a given line exists in the vsketch
 
@@ -74,8 +74,8 @@ def line_exists(
         line (Nx1 ndarray of complex): the line to look for
         layer_ids: the layer IDs to consider (can be a int, an iterable of int or None for all
             layers, which is the default)
-        strict: if True, checks for hard equality. Otherwise checks for equality with equivalent
-            lines (reversed, or closed at different points)
+        strict: if True, checks for hard equality. Otherwise checks for equality with
+            equivalent lines (reversed, or closed at different points)
     """
 
     if isinstance(layer_ids, int):

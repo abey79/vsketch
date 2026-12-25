@@ -1,4 +1,3 @@
-
 name: Release
 
 on:
@@ -7,30 +6,34 @@ on:
       - '*.*.*'
 
 jobs:
-
+  # ----------------------------------------
   job_release:
     name: Create Release and Upload to PyPI
     runs-on: ubuntu-latest
+    permissions:
+      # required to create the GH release
+      contents: write
+      # required for PyPI trusted publishing (OIDC) — no API token needed
+      id-token: write
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
-    - name: Set up Python
-      uses: actions/setup-python@v5
+    - name: Install uv
+      uses: astral-sh/setup-uv@v10.4.2
       with:
-        python-version-file: pyproject.toml
+        python-version: '3.13'
+        enable-cache: false
 
-    - name: Install poetry and build wheels
-      run: |
-        pipx install poetry
-        poetry build        
+    - name: Build artifacts
+      run: uv build
 
     - name: Create GH release
-      uses: softprops/action-gh-release@v2
-      if: github.ref_type == 'tag'
+      uses: softprops/action-gh-release@v3
       with:
         files: dist/*
         draft: true
 
     - name: Publish to PyPI
-      run: poetry publish --username __token__ --password ${{ secrets.PYPI_TOKEN }}
+      uses: pypa/gh-action-pypi-publish@release/v1
+      with:
+        verbose: true

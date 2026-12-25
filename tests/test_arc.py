@@ -1,4 +1,4 @@
-from typing import Sequence, Tuple
+from collections.abc import Sequence
 
 import numpy as np
 import pytest
@@ -26,7 +26,7 @@ def test_arc_default_success(vsk: vsketch.Vsketch) -> None:
 )
 def test_arc_mode_success(
     vsk: vsketch.Vsketch,
-    data: Tuple[float, float, float, float, float, float],
+    data: tuple[float, float, float, float, float, float],
     mode: str,
     expected: Sequence[float],
 ) -> None:
@@ -46,7 +46,7 @@ def test_arc_mode_success(
 )
 def test_arc_close_success(
     vsk: vsketch.Vsketch,
-    data: Tuple[float, float, float, float, float, float],
+    data: tuple[float, float, float, float, float, float],
     close: str,
     expected: Sequence[float],
 ) -> None:
@@ -67,7 +67,7 @@ def test_arc_close_success(
 )
 def test_arc_mode_close_success(
     vsk: vsketch.Vsketch,
-    data: Tuple[float, float, float, float, float, float],
+    data: tuple[float, float, float, float, float, float],
     mode: str,
     close: str,
     expected: Sequence[float],

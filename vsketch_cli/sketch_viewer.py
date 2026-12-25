@@ -1,6 +1,6 @@
 import json
 import pathlib
-from typing import Any, Dict, Optional, Type
+from typing import Any
 
 import vpype_viewer
 from PySide6.QtCore import QThread
@@ -60,19 +60,19 @@ class SideBarWidget(QWidget):
 
 class SketchViewer(vpype_viewer.QtViewer):
     def __init__(
-        self, path: pathlib.Path, output_dir: Optional[pathlib.Path], *args: Any, **kwargs: Any
+        self, path: pathlib.Path, output_dir: pathlib.Path | None, *args: Any, **kwargs: Any
     ):
         super().__init__(*args, **kwargs)
 
-        self._sketch_class: Optional[Type[vsketch.SketchClass]] = None
-        self._sketch: Optional[vsketch.SketchClass] = None
+        self._sketch_class: type[vsketch.SketchClass] | None = None
+        self._sketch: vsketch.SketchClass | None = None
         self._path = path.resolve(strict=True)  # make sure the path has no symlink
         self._output_dir = (
             output_dir if output_dir is not None else self._path.parent / "output"
         )
-        self._param_set: Dict[str, Any] = {}
-        self._seed: Optional[int] = None
-        self._thread: Optional[QThread] = None
+        self._param_set: dict[str, Any] = {}
+        self._seed: int | None = None
+        self._thread: QThread | None = None
 
         # prepare file watcher thread
         self._watch_thread = FileWatcherThread(self._path)
@@ -125,7 +125,7 @@ class SketchViewer(vpype_viewer.QtViewer):
             json.dump(param_set, fp)
 
     def load_config(self, path: str) -> None:
-        with open(path, "r") as fp:
+        with open(path) as fp:
             param_set = json.load(fp)
         seed = param_set.pop("__seed__", None)
         if seed is not None:
