@@ -181,7 +181,7 @@ def _git(*args: str) -> str:
 
 
 def last_release_tag() -> str:
-    # final releases only: `1.15.0`, not `1.15.0rc1`
+    # final releases only: `1.2.0`, not `1.2.0rc1`
     return _git(
         "describe", "--tags", "--abbrev=0", "--match", "[0-9]*", "--exclude", "*[a-z]*"
     ).strip()
