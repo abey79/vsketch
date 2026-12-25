@@ -16,7 +16,7 @@
 
 ### Checklist
 
-- [ ] `poetry run just lint` passes (black, isort, and mypy)
+- [ ] `poetry run just lint` passes (ruff and mypy)
 - [ ] `poetry run just test` passes, with tests added/updated as needed
 - [ ] `CHANGELOG.md` updated
 - [ ] Examples added/updated, if needed

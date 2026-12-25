@@ -8,13 +8,13 @@ update-deps:
 
 # format the code
 format:
-    isort vsketch vsketch_cli examples tests
-    black vsketch vsketch_cli examples tests
+    ruff format vsketch vsketch_cli examples tests
+    ruff check --fix --output-format=full vsketch vsketch_cli examples tests
 
 # check the formatting and run static analysis
 lint:
-    isort --check --diff vsketch vsketch_cli examples tests
-    black --check --diff vsketch vsketch_cli examples tests
+    ruff check --output-format=full vsketch vsketch_cli examples tests
+    ruff format --check vsketch vsketch_cli examples tests
     mypy
 
 # run all tests

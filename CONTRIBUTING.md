@@ -51,7 +51,7 @@ poetry run just test
 
 ## Formatting and linting
 
-You can format the code (black and isort) and run the linters (black, isort, and mypy) with the following commands:
+You can format the code and run the linters (ruff and mypy) with the following commands:
 
 ```bash
 poetry run just format
