@@ -32,10 +32,10 @@ You can help by providing feedback and improving the documentation.*
 
 ## Installing *vsketch*
 
-The recommended way to install *vsketch* is as a stand-alone installation using pipx:
+The recommended way to install *vsketch* is with [uv](https://docs.astral.sh/uv/getting-started/installation/), which also downloads Python if needed:
 
 ```bash
-$ pipx install vsketch
+$ uv tool install --python 3.13 vsketch
 ```
 
 To run the examples, they must be [downloaded](https://github.com/abey79/vsketch/archive/refs/heads/master.zip) separately. After decompressing the archive, they can be run using the following command:
