@@ -12,5 +12,4 @@
 5. Check PyPI is ok
 6. Commit a version bump
    - `uv version --bump minor --bump alpha`
-   - template for next release in `CHANGELOG.md`
    - link to annotated release notes (if any)
