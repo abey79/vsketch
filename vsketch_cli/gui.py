@@ -21,6 +21,7 @@ def show(
     # handle window sizing
     screens = app.screens()
     if second_screen and len(screens) > 1:
+        widget.winId()  # create native window handle before accessing windowHandle()
         widget.windowHandle().setScreen(screens[1])
         r = screens[1].geometry()
         widget.move(r.topLeft())
