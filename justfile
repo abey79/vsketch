@@ -33,6 +33,10 @@ docs-build:
 docs-live:
   uv run --group docs sphinx-autobuild --watch CONTRIBUTING.md docs docs/_build/html/
 
+# assemble the changelog fragments into CHANGELOG.md (use --dry-run to preview)
+changelog version *args='':
+  uv run python scripts/changelog.py build {{version}} {{args}}
+
 # clean the documentations build file
 docs-clean:
   rm -rf docs/_build docs/api docs/autoapi

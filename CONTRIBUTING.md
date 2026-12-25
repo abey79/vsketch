@@ -59,6 +59,23 @@ uv run just lint
 ```
 
 
+## Changelog
+
+Do not edit `CHANGELOG.md` directly. Instead, describe your change in a new file in the `changelog.d` directory, for example `changelog.d/vsk-duplicate-command.md`:
+
+```markdown
+---
+type: feature
+---
+
+Added a `vsk duplicate` command to create a sketch from an existing one
+```
+
+The type is one of `feature`, `bugfix`, `api`, or `misc`. The PR number and contributor acknowledgement are added automatically at release time. See [`changelog.d/README.md`](https://github.com/abey79/vsketch/blob/master/changelog.d/README.md) for details, including the labels that maintainers can set when no fragment is needed, and how to change an entry during the release candidate phase.
+
+Maintainers assemble the fragments into `CHANGELOG.md` when making a release (see [`RELEASE.md`](https://github.com/abey79/vsketch/blob/master/RELEASE.md)).
+
+
 ## Building the documentation
 
 You can build the documentation, or run a live server that rebuilds it on changes, with the following commands:

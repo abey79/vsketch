@@ -18,7 +18,7 @@
 
 - [ ] `uv run just lint` passes (ruff and mypy)
 - [ ] `uv run just test` passes, with tests added/updated as needed
-- [ ] `CHANGELOG.md` updated
+- [ ] Changelog fragment added or edited in `changelog.d/` (not needed with the `bug` or `exclude from changelog` label)
 - [ ] Examples added/updated, if needed
 - [ ] Documentation added/updated, if needed:
     - [ ] docs build with no error (`uv run just docs-build`)
