@@ -8,8 +8,8 @@ update-deps:
 
 # format the code
 format:
-    ruff format vsketch vsketch_cli examples tests
     ruff check --fix --output-format=full vsketch vsketch_cli examples tests
+    ruff format vsketch vsketch_cli examples tests
 
 # check the formatting and run static analysis
 lint:
