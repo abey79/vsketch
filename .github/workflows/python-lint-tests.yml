@@ -10,31 +10,33 @@ on:
       - master
       - release/*
 
+# The version used for the single-job steps (lint, static analysis). Must be one of the versions
+# listed in the matrix below, otherwise those steps silently never run.
+env:
+  PRIMARY_PYTHON: '3.13'
+
 jobs:
 
-  ################
-  # TESTS & LINT #
-  ################
-  tests:
-    name: macOS/Linux Tests & Lint
+  # ----------------------------------------
+  lint-tests:
     strategy:
       fail-fast: true
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
-        os: [ubuntu-latest, macos-latest]
+        python-version: ['3.11', '3.12', '3.13']
+        os: [ubuntu-latest, macos-latest, windows-latest]
     defaults:
       run:
         shell: bash
     runs-on: ${{ matrix.os }}
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Install Just
-      uses: extractions/setup-just@v2
+      uses: extractions/setup-just@v4
 
     - name: Install Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
 
@@ -49,10 +51,9 @@ jobs:
         poetry install --with docs,dev
 
     - name: Lint and static analysis
+      if: matrix.os == 'ubuntu-latest' && matrix.python-version == env.PRIMARY_PYTHON  # no need to run that 9x
       run: |
-        poetry run isort --check --diff vsketch vsketch_cli examples tests
-        poetry run black --check --diff vsketch vsketch_cli examples tests
-        poetry run mypy
+        poetry run just lint
 
     # needed for tests to work on ubuntu (libEGL.so.1)
     - name: Install EGL mesa
@@ -60,45 +61,6 @@ jobs:
       run: |
         sudo apt-get update -y -qq
         sudo apt-get install -y -qq libegl1-mesa-dev
-
-    - name: Pytest
-      run: |
-        poetry run pytest --runslow
-
-  #################
-  # TESTS WINDOWS #
-  #################
-  tests-windows:
-    name: Windows Tests
-    strategy:
-      fail-fast: true
-      matrix:
-        python-version: ["3.11", "3.12", "3.13"]
-    defaults:
-      run:
-        shell: bash
-    runs-on: windows-latest
-
-    steps:
-    - uses: actions/checkout@v4
-
-    - name: Install Just
-      uses: extractions/setup-just@v2
-
-    - name: Install Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: ${{ matrix.python-version }}
-
-    - name: Install poetry
-      run: pipx install --python ${{ matrix.python-version }} poetry
-
-    - name: Install dependencies
-      run: |
-        python --version
-        poetry config virtualenvs.in-project true
-        poetry env use ${{ matrix.python-version }}
-        poetry install --with docs,dev
 
     - name: Pytest
       run: |

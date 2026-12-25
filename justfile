@@ -6,14 +6,18 @@ install:
 update-deps:
   poetry update
 
+format:
+    isort vsketch vsketch_cli examples tests
+    black vsketch vsketch_cli examples tests
+
 lint:
     isort --check --diff vsketch vsketch_cli examples tests
     black --check --diff vsketch vsketch_cli examples tests
     mypy
 
 # run all tests
-test:
-  pytest
+test *args='':
+  pytest {{args}}
 
 # run previously failed tests
 test-failed:
