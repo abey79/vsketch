@@ -48,12 +48,6 @@ You can run the tests with the following command:
 poetry run just test
 ```
 
-Some tests are slow and skipped by default. Use this command to include them, as the CI does:
-
-```bash
-poetry run just test --runslow
-```
-
 
 ## Formatting and linting
 
