@@ -193,7 +193,10 @@ def _parse_seed(seed: str) -> tuple[int, int]:
     "--output-dir",
     envvar="VSK_OUTPUT_DIR",
     type=click.Path(path_type=pathlib.Path, file_okay=False, dir_okay=True),
-    help="Directory to save liked plots. If not provided, defaults to a directory called 'output' next to the sketch source file.",
+    help=(
+        "Directory to save liked plots. If not provided, defaults to a directory called "
+        "'output' next to the sketch source file."
+    ),
 )
 def run(
     target: pathlib.Path | None,
@@ -207,11 +210,11 @@ def run(
     will refresh the display each time the sketch file is saved. If the sketch defines any
     parameters, they will be displayed by the viewer and may be interactively changed.
 
-    TARGET may either point at a Python file or at a directory. If omitted, the current directory
-    is assumed. When TARGET points at a directory, this command looks for a single Python file
-    whose name starts with `sketch_`. If none are found, it will attempt to use a Python file named
-    `sketch.py`. If no such file exists, it will look for a single Python file with arbitrary name.
-    If no or multiple candidates are found, the command will fail.
+    TARGET may either point at a Python file or at a directory. If omitted, the current
+    directory is assumed. When TARGET points at a directory, this command looks for a single
+    Python file whose name starts with `sketch_`. If none are found, it will attempt to use a
+    Python file named `sketch.py`. If no such file exists, it will look for a single Python
+    file with arbitrary name. If no or multiple candidates are found, the command will fail.
 
     If the --editor option is provided or the VSK_EDITOR environment variable is set, the
     sketch file will be opened with the corresponding editor.

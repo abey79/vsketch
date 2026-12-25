@@ -74,8 +74,8 @@ def line_exists(
         line (Nx1 ndarray of complex): the line to look for
         layer_ids: the layer IDs to consider (can be a int, an iterable of int or None for all
             layers, which is the default)
-        strict: if True, checks for hard equality. Otherwise checks for equality with equivalent
-            lines (reversed, or closed at different points)
+        strict: if True, checks for hard equality. Otherwise checks for equality with
+            equivalent lines (reversed, or closed at different points)
     """
 
     if isinstance(layer_ids, int):

@@ -4,7 +4,7 @@ import os
 import pathlib
 import random
 from collections.abc import Iterable
-from typing import Any, Generic, TypeVar, Union, overload
+from typing import Any, Generic, TypeVar, overload
 
 import numpy as np
 import vpype as vp
@@ -12,7 +12,7 @@ import vpype as vp
 from .utils import working_directory
 from .vsketch import Vsketch
 
-ParamType = Union[int, float, bool, str]
+ParamType = int | float | bool | str
 
 
 class SketchClass:
