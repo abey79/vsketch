@@ -2,7 +2,7 @@
 
 ## 1.3.0 (UNRELEASED)
 
-* ...
+* Dropped support for Python 3.11
 
 ## 1.2.0 (2025-08-06)
 

@@ -149,7 +149,7 @@ class SketchClass:
 _T = TypeVar("_T")
 
 
-class Param(Generic[_T]):
+class Param(Generic[_T]):  # noqa: UP046
     """Generic parameter for :class:`SketchClass`.
 
     This class implements a generic parameter for :class:`SketchClass` instances. Parameters

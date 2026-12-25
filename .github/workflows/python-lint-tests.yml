@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        python-version: ['3.11', '3.12', '3.13']
+        python-version: ['3.12', '3.13']
         os: [ubuntu-latest, macos-latest, windows-latest]
     defaults:
       run:
@@ -32,28 +32,21 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 
-    - name: Install Just
-      uses: extractions/setup-just@v4
-
-    - name: Install Python
-      uses: actions/setup-python@v7
+    - name: Install uv
+      uses: astral-sh/setup-uv@v10.4.2
       with:
         python-version: ${{ matrix.python-version }}
+        enable-cache: true
 
-    - name: Install poetry
-      run: pipx install --python ${{ matrix.python-version }} poetry
-
-    - name: Install dependencies
+    - name: Install project
       run: |
-        python --version
-        poetry config virtualenvs.in-project true
-        poetry env use ${{ matrix.python-version }}
-        poetry install --with docs,dev
+        uv sync --locked --all-groups
+        uv run --no-sync python --version
 
     - name: Lint and static analysis
-      if: matrix.os == 'ubuntu-latest' && matrix.python-version == env.PRIMARY_PYTHON  # no need to run that 9x
+      if: matrix.os == 'ubuntu-latest' && matrix.python-version == env.PRIMARY_PYTHON  # no need to run that 6x
       run: |
-        poetry run just lint
+        uv run --no-sync just lint
 
     # needed for tests to work on ubuntu (libEGL.so.1)
     - name: Install EGL mesa
@@ -64,4 +57,4 @@ jobs:
 
     - name: Pytest
       run: |
-        poetry run pytest --runslow
+        uv run --no-sync pytest --runslow

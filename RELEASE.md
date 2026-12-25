@@ -1,8 +1,9 @@
 # Release process
 
 1. Commit a version bump
-   - `poetry version minor` (or `patch`)
-   - `poetry lock`
+   - release candidate: `uv version --bump rc`
+   - final release: `uv version --bump stable`
+   - patch release: `uv version --bump patch`
    - finalize `CHANGELOG.md` (must be clean as it is included in the release docs)
      - `git log 1.14.0..HEAD --pretty=format:"%s"`
 2. Check CI ok
@@ -10,6 +11,6 @@
 4. Edit & publish GH release
 5. Check PyPI is ok
 6. Commit a version bump
-   - `poetry version preminor`
+   - `uv version --bump minor --bump alpha`
    - template for next release in `CHANGELOG.md`
    - link to annotated release notes (if any)
