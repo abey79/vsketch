@@ -3,9 +3,9 @@
 1. Commit a version bump
    - release candidate: `uv version --bump rc`
    - final release: `uv version --bump stable`
-   - patch release: `uv version --bump patch`
+   - patch release (from a final version): `uv version --bump patch`
    - finalize `CHANGELOG.md` (must be clean as it is included in the release docs)
-     - `git log 1.14.0..HEAD --pretty=format:"%s"`
+     - `git log <last tag>..HEAD --pretty=format:"%s"`
 2. Check CI ok
 3. Tag the commit with `X.Y.Z[aW]` (e.g. `1.2.0a1`) and push tag to `origin`
 4. Edit & publish GH release
