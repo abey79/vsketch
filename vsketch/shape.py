@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Iterable, Literal, Sequence, cast
+from collections.abc import Iterable, Sequence
+from typing import TYPE_CHECKING, Literal, cast
 
 import numpy as np
 import vpype as vp
@@ -172,6 +173,7 @@ class Shape:
 
     def point(self, x: float, y: float) -> None:
         """Add a point to the shape.
+
         Args:
             x: X coordinate of the point
             y: Y coordinate of the point
@@ -710,7 +712,8 @@ class Shape:
         else:
             try:
                 line = np.array(
-                    [complex(c[0], c[1]) for c in zip(x, y)], dtype=complex  # type: ignore
+                    [complex(c[0], c[1]) for c in zip(x, y)],
+                    dtype=complex,  # type: ignore
                 )
             except:
                 raise ValueError(

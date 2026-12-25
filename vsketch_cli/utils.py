@@ -5,7 +5,6 @@ import pathlib
 import sys
 import traceback
 from runpy import run_path
-from typing import Dict, Optional, Type
 
 import click
 
@@ -55,7 +54,7 @@ def find_unique_path(
     return path
 
 
-def load_sketch_class(path: pathlib.Path) -> Optional[Type[vsketch.SketchClass]]:
+def load_sketch_class(path: pathlib.Path) -> type[vsketch.SketchClass] | None:
     cwd_path = path
     if not cwd_path.is_dir():
         cwd_path = cwd_path.parent
@@ -86,7 +85,7 @@ def get_config_path(path: pathlib.Path) -> pathlib.Path:
     return config_path
 
 
-def load_config(path: pathlib.Path) -> Dict[str, vsketch.ParamType]:
-    with open(path, "r") as fp:
+def load_config(path: pathlib.Path) -> dict[str, vsketch.ParamType]:
+    with open(path) as fp:
         param_set = json.load(fp)
     return param_set

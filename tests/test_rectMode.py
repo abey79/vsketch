@@ -1,4 +1,4 @@
-from typing import Sequence, Tuple
+from collections.abc import Sequence
 
 import numpy as np
 import pytest
@@ -19,7 +19,7 @@ from .utils import line_count_equal, line_exists
 )
 def test_rect_mode_rect_success(
     vsk: vsketch.Vsketch,
-    data: Tuple[float, float, float, float],
+    data: tuple[float, float, float, float],
     mode: str,
     expected: Sequence[float],
 ) -> None:
@@ -41,7 +41,7 @@ def test_rect_mode_rect_success(
 )
 def test_rect_mode_square_success(
     vsk: vsketch.Vsketch,
-    data: Tuple[float, float, float],
+    data: tuple[float, float, float],
     mode: str,
     expected: Sequence[float],
 ) -> None:

@@ -1,5 +1,3 @@
-from typing import Optional
-
 import vsketch
 
 
@@ -45,7 +43,7 @@ class ShapePlaygroundSketch(vsketch.SketchClass):
         elif self.fill == "layer 2":
             vsk.fill(2)
 
-        def mask_opt(value: str) -> Optional[bool]:
+        def mask_opt(value: str) -> bool | None:
             if value == "on":
                 return True
             elif value == "off":

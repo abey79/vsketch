@@ -148,9 +148,7 @@ def _cubic_bezier_tangent(
     y4: float,
     positions: float | np.ndarray,
 ) -> tuple[float | np.ndarray, float | np.ndarray]:
-    """
-    Compute cubic bezier tangent according to https://stackoverflow.com/a/48255154/229511
-    """
+    """Compute cubic bezier tangent according to https://stackoverflow.com/a/48255154/229511"""
 
     pos_2 = positions * positions
     n_pos = 1 - positions
@@ -175,7 +173,8 @@ def cubic_bezier_path(
     detail: float,
 ) -> np.ndarray:
     """Compute a piece-wise linear path approximating a quadratic bezier. Length of individual
-    segments is close to but never greater than ``detail``."""
+    segments is close to but never greater than ``detail``.
+    """
 
     x, y = _cubic_bezier_interpolate(x1, y1, x2, y2, x3, y3, x4, y4, detail)
     return x + 1j * y

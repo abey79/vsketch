@@ -1,5 +1,3 @@
-from typing import Tuple
-
 import numpy as np
 import pytest
 
@@ -44,9 +42,9 @@ def test_circle_diameter(vsk: vsketch.Vsketch) -> None:
 )
 def test_circle_mode(
     vsk: vsketch.Vsketch,
-    data: Tuple[float, float, float],
+    data: tuple[float, float, float],
     mode: str,
-    expected: Tuple[float, float, float, float],
+    expected: tuple[float, float, float, float],
 ) -> None:
     vsk.detail(0.01)
     vsk.circle(*data, mode=mode)

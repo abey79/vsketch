@@ -1,5 +1,3 @@
-from typing import Sequence, Tuple
-
 import pytest
 
 import vsketch
@@ -29,9 +27,9 @@ def test_ellipse_default_success(vsk: vsketch.Vsketch) -> None:
 )
 def test_ellipse_mode_success(
     vsk: vsketch.Vsketch,
-    data: Tuple[float, float, float, float],
+    data: tuple[float, float, float, float],
     mode: str,
-    expected: Tuple[float, float, float, float],
+    expected: tuple[float, float, float, float],
 ) -> None:
     vsk.detail(0.01)
     vsk.ellipse(*data, mode=mode)

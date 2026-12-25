@@ -1,7 +1,8 @@
 """This files tests the example notebooks.
 
 Since notebooks are no longer explicitly supported, this file is  excluded from pytest's
-configuration in pyproject.toml."""
+configuration in pyproject.toml.
+"""
 
 import nbformat
 import pytest

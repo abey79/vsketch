@@ -4,7 +4,6 @@ This examples illustrates various techniques to emulate hidden line removal.
 """
 
 import importlib.util
-import sys
 
 from shapely.geometry import Point
 

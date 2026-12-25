@@ -3,7 +3,7 @@ import itertools
 import os
 import pathlib
 import random
-from typing import TYPE_CHECKING, Dict, List, Optional, Tuple, Union, cast
+from typing import TYPE_CHECKING, cast
 
 import click
 import vpype as vp
@@ -34,7 +34,7 @@ if TYPE_CHECKING:  # pragma: no cover
     cli = cast(click.Group, cli)
 
 
-def _find_candidates(path: pathlib.Path, glob: str) -> Optional[pathlib.Path]:
+def _find_candidates(path: pathlib.Path, glob: str) -> pathlib.Path | None:
     candidates = list(path.glob(glob))
     if len(candidates) == 1:
         return candidates[0].absolute()
@@ -47,7 +47,7 @@ def _find_candidates(path: pathlib.Path, glob: str) -> Optional[pathlib.Path]:
         return None
 
 
-def _find_sketch_script(path: Optional[pathlib.Path]) -> pathlib.Path:
+def _find_sketch_script(path: pathlib.Path | None) -> pathlib.Path:
     """Implements the logics of finding the sketch script:
 
     - if path is dir, look for a unique ``sketch_*.py`` file (return if exists, fail if many)
@@ -86,7 +86,7 @@ sketch project. TARGET may also be a path to the directory to be created.
 If not provided, the page size and orientation is requested with an
 interactive prompt. The page size may be one of:
 
-    {', '.join(vp.PAGE_SIZES.keys())}
+    {", ".join(vp.PAGE_SIZES.keys())}
 
 Alternatively, a custom size can be specified in the form of WIDTHxHEIGHT. WIDTH and
 HEIGHT may include units. If only one has an unit, the other is assumed to have the
@@ -143,7 +143,8 @@ VSK_PAGE_SIZE variable.
 def init(target: str, page_size: str, landscape: bool, template: str) -> None:
     """Initialize a new sketch.
 
-    TARGET is the name or path of the new sketch directory."""
+    TARGET is the name or path of the new sketch directory.
+    """
 
     dir_path = pathlib.Path(target)
 
@@ -159,7 +160,7 @@ def init(target: str, page_size: str, landscape: bool, template: str) -> None:
         )
 
 
-def _parse_seed(seed: str) -> Tuple[int, int]:
+def _parse_seed(seed: str) -> tuple[int, int]:
     seed_parts = seed.split("..")
     if len(seed_parts) == 1:
         return int(seed_parts[0]), int(seed_parts[0])
@@ -195,10 +196,10 @@ def _parse_seed(seed: str) -> Tuple[int, int]:
     help="Directory to save liked plots. If not provided, defaults to a directory called 'output' next to the sketch source file.",
 )
 def run(
-    target: Optional[pathlib.Path],
-    editor: Optional[str],
+    target: pathlib.Path | None,
+    editor: str | None,
     fullscreen: bool,
-    output_dir: Optional[pathlib.Path],
+    output_dir: pathlib.Path | None,
 ) -> None:
     """Execute, display and monitor changes on a sketch.
 
@@ -241,7 +242,7 @@ class _ParamSpec:
 
     name: str
     value_string: dataclasses.InitVar[str]
-    values: List[Union[int, float, str]] = dataclasses.field(init=False)
+    values: list[int | float | str] = dataclasses.field(init=False)
 
     def __post_init__(self, value_string: str) -> None:
         if "," in value_string:
@@ -274,8 +275,7 @@ class _ParamSpec:
 
             if end < start:
                 raise click.BadParameter(
-                    f"parameter value '{value_string}' invalid, "
-                    "END cannot be lower than START"
+                    f"parameter value '{value_string}' invalid, END cannot be lower than START"
                 )
 
             self.values = []
@@ -321,12 +321,12 @@ class _ParamSpec:
     help="Enable multiprocessing.",
 )
 def save(
-    target: Optional[pathlib.Path],
-    name: Optional[str],
-    config: Optional[str],
-    seed: Optional[str],
-    params: List[Tuple[str, str]],
-    destination: Optional[str],
+    target: pathlib.Path | None,
+    name: str | None,
+    config: str | None,
+    seed: str | None,
+    params: list[tuple[str, str]],
+    destination: str | None,
     multiprocessing: bool,
 ) -> None:
     """Save the sketch to an SVG file.
@@ -389,7 +389,7 @@ def save(
         raise click.Abort()
 
     # load configuration
-    param_set: Dict[str, vsketch.ParamType] = {}
+    param_set: dict[str, vsketch.ParamType] = {}
     config_postfix = ""
     cmd_line_config_ext = ""
     if config is not None:
@@ -445,7 +445,7 @@ def save(
             raise click.Abort()
 
     # noinspection PyShadowingNames
-    def _write_output(seed_and_params: Tuple) -> None:
+    def _write_output(seed_and_params: tuple) -> None:
         seed, *param_values = seed_and_params
 
         # this needs to be there because the sketch class cannot be pickled apparently
