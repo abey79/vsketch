@@ -66,6 +66,13 @@ class IntParamWidget(QSpinBox):
         self.setValue(int(self._param.value))
 
 
+def _display_decimals(x: float) -> int:
+    """Return the number of decimals needed to display two significant digits of ``x``."""
+    if x == 0.0 or not math.isfinite(x):
+        return 1
+    return max(1, 1 - math.floor(math.log10(abs(x))))
+
+
 class FloatParamWidget(QDoubleSpinBox):
     value_changed = Signal()
 
@@ -75,10 +82,13 @@ class FloatParamWidget(QDoubleSpinBox):
         val = float(param.value)
         if param.decimals is not None:
             decimals = param.decimals
-        elif val == 0.0:
-            decimals = 1
         else:
-            decimals = max(1, 1 - math.floor(math.log10(abs(val))))
+            # Qt rounds the bounds to the displayed precision, so account for them as well
+            decimals = max(
+                _display_decimals(float(x))
+                for x in (param.value, param.min, param.max)
+                if x is not None
+            )
         self.setDecimals(decimals)
         if param.step is not None:
             self.setSingleStep(param.step)
