@@ -1,6 +1,6 @@
 # Release process
 
-1. Check whether a newer Python version can be recommended: `uv run just check-python 3.X` (see [`AGENTS.md`](AGENTS.md#python-versions))
+1. Check whether a newer Python version can be recommended (see [`AGENTS.md`](AGENTS.md#recommended-version))
 2. Commit a version bump
    - release candidate: `uv version --bump rc`
    - final release: `uv version --bump stable`
