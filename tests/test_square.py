@@ -1,4 +1,4 @@
-from typing import Sequence, Tuple
+from collections.abc import Sequence
 
 import numpy as np
 import pytest
@@ -29,7 +29,7 @@ def test_square_default_success(vsk: vsketch.Vsketch) -> None:
 )
 def test_square_mode_success(
     vsk: vsketch.Vsketch,
-    data: Tuple[float, float, float],
+    data: tuple[float, float, float],
     mode: str,
     expected: Sequence[float],
 ) -> None:

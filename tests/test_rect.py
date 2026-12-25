@@ -1,4 +1,4 @@
-from typing import Sequence, Tuple
+from collections.abc import Sequence
 
 import numpy as np
 import pytest
@@ -30,7 +30,7 @@ def test_rect_default_success(vsk: vsketch.Vsketch) -> None:
 )
 def test_rect_mode_success(
     vsk: vsketch.Vsketch,
-    data: Tuple[float, float, float, float],
+    data: tuple[float, float, float, float],
     mode: str,
     expected: Sequence[float],
 ) -> None:
@@ -63,7 +63,7 @@ def test_rect_arg_fail(vsk: vsketch.Vsketch) -> None:
     ],
 )
 def test_rect_round_corners_success(
-    vsk: vsketch.Vsketch, data: Sequence[float], expected: Tuple[float, float, float, float]
+    vsk: vsketch.Vsketch, data: Sequence[float], expected: tuple[float, float, float, float]
 ) -> None:
     vsk.rect(*data)  # type: ignore
     assert line_count_equal(vsk, 1)

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Iterable, Literal, Sequence, cast
+from collections.abc import Iterable, Sequence
+from typing import TYPE_CHECKING, Literal, cast
 
 import numpy as np
 import vpype as vp
@@ -172,6 +173,7 @@ class Shape:
 
     def point(self, x: float, y: float) -> None:
         """Add a point to the shape.
+
         Args:
             x: X coordinate of the point
             y: Y coordinate of the point
@@ -457,6 +459,8 @@ class Shape:
             y: by default, y coordinate of the top-left corner
             w: by default, the rectangle width
             h: by default, the rectangle height (same as width if not provided)
+            *radii: corner radii, either one for all corners or four, in the same order as
+                ``tl``, ``tr``, ``br``, and ``bl``
             tl: top-left corner radius (0 if not provided)
             tr: top-right corner radius (same as tl if not provided)
             br: bottom-right corner radius (same as tr if not provided)
@@ -703,16 +707,17 @@ class Shape:
                     line = data[:, 0] + 1j * data[:, 1]
                 else:
                     raise ValueError()
-            except:
+            except Exception:
                 raise ValueError(
                     "when Y is not provided, X must contain an iterable of size 2+ sequences"
                 )
         else:
             try:
                 line = np.array(
-                    [complex(c[0], c[1]) for c in zip(x, y)], dtype=complex  # type: ignore
+                    [complex(c[0], c[1]) for c in zip(x, y)],  # type: ignore
+                    dtype=complex,
                 )
-            except:
+            except Exception:
                 raise ValueError(
                     "when both X and Y are provided, they must be sequences o float"
                 )
@@ -721,7 +726,7 @@ class Shape:
         try:
             for hole in holes:
                 hole_lines.append(np.array([complex(c[0], c[1]) for c in hole], dtype=complex))
-        except:
+        except Exception:
             raise ValueError("holes must be a sequence of sequence of 2D coordinates")
 
         if close and line[-1] != line[0]:

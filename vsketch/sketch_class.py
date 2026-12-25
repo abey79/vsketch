@@ -3,7 +3,8 @@ from __future__ import annotations
 import os
 import pathlib
 import random
-from typing import Any, Generic, Iterable, Optional, TypeVar, Union, overload
+from collections.abc import Iterable
+from typing import Any, Generic, TypeVar, overload
 
 import numpy as np
 import vpype as vp
@@ -11,7 +12,7 @@ import vpype as vp
 from .utils import working_directory
 from .vsketch import Vsketch
 
-ParamType = Union[int, float, bool, str]
+ParamType = int | float | bool | str
 
 
 class SketchClass:
@@ -63,7 +64,7 @@ class SketchClass:
         cls,
         seed: int | None = None,
         finalize: bool = False,
-    ) -> Optional[SketchClass]:
+    ) -> SketchClass | None:
         cwd = getattr(cls, "__vsketch_cwd__", pathlib.Path(os.getcwd()))
         with working_directory(cwd):
             sketch = cls()
@@ -262,7 +263,7 @@ class Param(Generic[_T]):
 
     def __get__(
         self, instance: object | None, owner: type[object] | None = None
-    ) -> Union[_T, Param]:
+    ) -> _T | Param:
         if instance is None:
             return self
 

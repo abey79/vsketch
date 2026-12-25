@@ -1,6 +1,7 @@
 import pathlib
+from collections.abc import Callable
 from traceback import format_exc
-from typing import Any, Callable, Optional, Type
+from typing import Any
 
 import vpype as vp
 import watchfiles
@@ -14,8 +15,8 @@ class SketchRunnerThread(QThread):
 
     def __init__(
         self,
-        sketch_class: Type[vsketch.SketchClass],
-        seed: Optional[int],
+        sketch_class: type[vsketch.SketchClass],
+        seed: int | None,
         *args: Any,
         **kwargs: Any,
     ):

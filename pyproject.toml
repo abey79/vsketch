@@ -46,8 +46,7 @@ classifiers = [
 pytest = ">=9.0.3"
 mypy = ">=1.20.2"
 types-requests = ">=2.33.0.20260503"
-isort = ">=5.10.1"
-black = ">=22.1"
+ruff = ">=0.15.15"
 
 
 [tool.poetry.group.docs]
@@ -70,16 +69,34 @@ build-backend = "poetry.core.masonry.api"
 addopts = "--ignore=tests/test_notebooks.py"  # no longer supported
 testpaths = ["tests"]
 
-[tool.black]
+[tool.ruff]
 line-length = 95
-target-version = ["py38", "py39", "py310"]
+target-version = "py311"
+extend-exclude = ["*.ipynb"]
 
+[tool.ruff.lint]
+select = [
+    "D",
+    "E",
+    "F",
+    "I",
+    "W",
+    "UP",
+]
+ignore = [
+    "D1",
+    "D202",
+    "D203",
+    "D205",
+    "D213",
+    "D301",  # breaks docstring used for click help
+    "D403",
+    "D412",  # force removing space between Example: and next line
+    "D415",
+]
 
-[tool.isort]
-profile = "black"
-line_length = 95
-src_paths = ["vsketch", "vsketch_cli", "tests"]  # first party
-known_third_party = ["shapely"]
+[tool.ruff.lint.pydocstyle]
+convention = "google"
 
 
 [tool.mypy]
