@@ -19,7 +19,7 @@ The recommended way to install *vsketch* is with `uv <https://docs.astral.sh/uv/
 
   $ uv tool install --python 3.13 vsketch
 
-The ``--python`` option is needed because uv may otherwise use a version of Python that is not supported yet. *vsketch* is compatible with Python 3.12 and 3.13.
+The recommended Python version is 3.13, as it is the latest version *vsketch* and all its dependencies are tested with. *vsketch* requires Python 3.12 or later. Newer versions than the recommended one may work, but some dependencies may not be readily available for them. This is why the commands on this page include ``--python 3.13``.
 
 If the ``vsk`` command is not found afterwards, run ``uv tool update-shell`` and restart your terminal.
 

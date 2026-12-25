@@ -6,18 +6,18 @@ install:
 update-deps:
   uv lock --upgrade
 
-# format the code
+# fix lint errors where possible and format the code (ruff)
 format:
     uv run ruff check --fix --output-format=full vsketch vsketch_cli examples tests
     uv run ruff format vsketch vsketch_cli examples tests
 
-# check the formatting and run static analysis
+# check linting, formatting, and types without changing files (ruff, mypy)
 lint:
     uv run ruff check --output-format=full vsketch vsketch_cli examples tests
     uv run ruff format --check vsketch vsketch_cli examples tests
     uv run mypy
 
-# run all tests
+# run the tests, all by default (accepts pytest arguments, e.g. tests/test_param.py)
 test *args='':
   uv run pytest {{args}}
 
@@ -37,6 +37,10 @@ docs-live:
 changelog version *args='':
   uv run python scripts/changelog.py build {{version}} {{args}}
 
-# clean the documentations build file
+# delete the documentation build files
 docs-clean:
   rm -rf docs/_build docs/api docs/autoapi
+
+# check that all locked runtime dependencies have a wheel for a Python version (e.g. 3.14), on this platform
+check-python version:
+  UV_PROJECT_ENVIRONMENT=.venv-check-python uv sync --locked --no-default-groups --no-install-project --no-build --dry-run --python {{version}}
