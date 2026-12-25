@@ -165,6 +165,9 @@ class ParamsWidget(QGroupBox):
 
         # layout
         self._layout = QFormLayout()
+        # The macOS style defaults to keeping fields at their size hint, which for spin boxes
+        # depends on the range, so fields would have different widths.
+        self._layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
         self.setLayout(self._layout)
 
     def set_params(self, params: Mapping[str, vsketch.Param]) -> None:
