@@ -1,9 +1,5 @@
 # Change log
 
-## 1.3.0 (UNRELEASED)
-
-* ...
-
 ## 1.2.0 (2025-08-06)
 
 * Added optional `post_finalize()` function to `SketchClass`, to allow sketches to operate on the output SVG (thanks @gatesphere) (#432)

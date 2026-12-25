@@ -14,30 +14,30 @@ In case of doubt, let's get the discussion started on the [DrawingBots Discord s
 
 ## Development environment
 
-*vsketch* uses [Poetry](https://python-poetry.org) for packaging and dependency management (see its [installation instructions](https://python-poetry.org/docs/#installation)). Common development tasks are available as [just](https://just.systems) recipes, which must be installed as well.
+*vsketch* uses [uv](https://docs.astral.sh/uv/) for packaging and dependency management. See its [installation instructions](https://docs.astral.sh/uv/getting-started/installation/). uv also downloads a suitable version of Python if needed.
 
 You can then download *vsketch*, prepare a virtual environment and install all dependencies with a few commands:
 
 ```bash
 git clone https://github.com/abey79/vsketch
 cd vsketch
-just install
+uv sync --all-groups
 ```
 
-You can execute *vsketch* (which is installed in the project's virtual environment managed by Poetry) with the `poetry run` command:
+You can execute *vsketch* (which is installed in the project's virtual environment managed by uv) with the `uv run` command:
 
 ```bash
-poetry run vsk run examples/quick_draw
+uv run vsk run examples/quick_draw
 ```
 
 Alternatively, you can activate the virtual environment and then directly use *vsketch*:
 
 ```bash
-eval $(poetry env activate)
+source .venv/bin/activate  # on Windows: .venv\Scripts\activate
 vsk run examples/quick_draw
 ```
 
-Run `just --list` to see all the available recipes. The commands below work whether or not the virtual environment is activated.
+Common development tasks are available as [just](https://just.systems) recipes (run `uv run just --list` to see them all).
 
 
 ## Running the tests
@@ -45,7 +45,7 @@ Run `just --list` to see all the available recipes. The commands below work whet
 You can run the tests with the following command:
 
 ```bash
-poetry run just test
+uv run just test
 ```
 
 
@@ -54,8 +54,8 @@ poetry run just test
 You can format the code and run the linters (ruff and mypy) with the following commands:
 
 ```bash
-poetry run just format
-poetry run just lint
+uv run just format
+uv run just lint
 ```
 
 
@@ -64,8 +64,8 @@ poetry run just lint
 You can build the documentation, or run a live server that rebuilds it on changes, with the following commands:
 
 ```bash
-poetry run just docs-build
-poetry run just docs-live
+uv run just docs-build
+uv run just docs-live
 ```
 
 

@@ -16,9 +16,9 @@
 
 ### Checklist
 
-- [ ] `poetry run just lint` passes (ruff and mypy)
-- [ ] `poetry run just test` passes, with tests added/updated as needed
+- [ ] `uv run just lint` passes (ruff and mypy)
+- [ ] `uv run just test` passes, with tests added/updated as needed
 - [ ] `CHANGELOG.md` updated
 - [ ] Examples added/updated, if needed
 - [ ] Documentation added/updated, if needed:
-    - [ ] docs build with no error (`poetry run just docs-build`)
+    - [ ] docs build with no error (`uv run just docs-build`)
