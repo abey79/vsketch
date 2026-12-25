@@ -72,7 +72,7 @@ By default, Poetry doesn't activate the virtual environment, but provides ``poet
 
 Alternatively, the project's default virtual environment can be activated using the following command::
 
-  $ poetry shell
+  $ eval $(poetry env activate)
   $ vsk run examples/quick_draw
 
 Poetry is a very powerful tool with many capabilities. Make sure to review `its documentation <https://python-poetry.org/docs/>`__.

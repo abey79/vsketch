@@ -6,14 +6,20 @@ install:
 update-deps:
   poetry update
 
+# format the code
+format:
+    isort vsketch vsketch_cli examples tests
+    black vsketch vsketch_cli examples tests
+
+# check the formatting and run static analysis
 lint:
     isort --check --diff vsketch vsketch_cli examples tests
     black --check --diff vsketch vsketch_cli examples tests
     mypy
 
 # run all tests
-test:
-  pytest
+test *args='':
+  pytest {{args}}
 
 # run previously failed tests
 test-failed:
@@ -25,7 +31,7 @@ docs-build:
 
 # run a live server for the documentation
 docs-live:
-  sphinx-autobuild docs docs/_build/html/
+  sphinx-autobuild --watch CONTRIBUTING.md docs docs/_build/html/
 
 # clean the documentations build file
 docs-clean:
