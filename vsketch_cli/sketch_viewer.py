@@ -68,7 +68,7 @@ class SideBarWidget(QWidget):
         self.config_widget = ConfigWidget(config_path)
         self.status_label = StatusLabel()
         self.like_btn = QPushButton("LIKE!")
-        self.like_btn.setStyleSheet("padding: 15px; font-weight: bold;")
+        self._style_like_btn()
         self.like_btn.setEnabled(False)
         spacer = QWidget()
         spacer.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.MinimumExpanding)
@@ -81,6 +81,17 @@ class SideBarWidget(QWidget):
         layout.addWidget(self.status_label)
         layout.addWidget(self.like_btn)
         self.setLayout(layout)
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+
+        # A widget with a style sheet may keep its old palette when the system switches between
+        # light and dark mode, unless the style sheet is set again.
+        if event.type() == QEvent.Type.PaletteChange:
+            self._style_like_btn()
+
+    def _style_like_btn(self) -> None:
+        self.like_btn.setStyleSheet("padding: 15px; font-weight: bold;")
 
 
 class SketchViewer(vpype_viewer.QtViewer):
