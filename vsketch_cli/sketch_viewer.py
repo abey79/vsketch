@@ -3,8 +3,8 @@ import pathlib
 from typing import Any
 
 import vpype_viewer
-from PySide6.QtCore import QThread
-from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtCore import QEvent, QThread
+from PySide6.QtGui import QKeySequence, QPalette, QShortcut
 from PySide6.QtWidgets import (
     QLabel,
     QPushButton,
@@ -24,14 +24,39 @@ from .utils import canonical_name, find_unique_path, get_config_path, load_sketc
 
 
 class StatusLabel(QLabel):
-    def succeeded(self):
-        self.setText('<span style="color:green"><b>Done</b></span>')
+    def __init__(self) -> None:
+        super().__init__()
+        self._message = ""
+        self._light_color = ""
+        self._dark_color = ""
 
-    def loading(self):
+    def succeeded(self) -> None:
+        self._set_message("Done", "green", "#5fd068")
+
+    def loading(self) -> None:
+        self._message = ""
         self.setText("Loading...")
 
-    def failed(self):
-        self.setText('<span style="color:red"><b>ERROR (see console)</b></span>')
+    def failed(self) -> None:
+        self._set_message("ERROR (see console)", "red", "#ff7b72")
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+
+        # sent when the system switches between light and dark mode
+        if event.type() == QEvent.Type.PaletteChange and self._message:
+            self._update_text()
+
+    def _set_message(self, message: str, light_color: str, dark_color: str) -> None:
+        self._message = message
+        self._light_color = light_color
+        self._dark_color = dark_color
+        self._update_text()
+
+    def _update_text(self) -> None:
+        is_dark = self.palette().color(QPalette.ColorRole.Window).lightnessF() < 0.5
+        color = self._dark_color if is_dark else self._light_color
+        self.setText(f'<span style="color:{color}"><b>{self._message}</b></span>')
 
 
 class SideBarWidget(QWidget):
@@ -43,7 +68,7 @@ class SideBarWidget(QWidget):
         self.config_widget = ConfigWidget(config_path)
         self.status_label = StatusLabel()
         self.like_btn = QPushButton("LIKE!")
-        self.like_btn.setStyleSheet("padding: 15px; font-weight: bold;")
+        self._style_like_btn()
         self.like_btn.setEnabled(False)
         spacer = QWidget()
         spacer.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.MinimumExpanding)
@@ -56,6 +81,17 @@ class SideBarWidget(QWidget):
         layout.addWidget(self.status_label)
         layout.addWidget(self.like_btn)
         self.setLayout(layout)
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+
+        # A widget with a style sheet may keep its old palette when the system switches between
+        # light and dark mode, unless the style sheet is set again.
+        if event.type() == QEvent.Type.PaletteChange:
+            self._style_like_btn()
+
+    def _style_like_btn(self) -> None:
+        self.like_btn.setStyleSheet("padding: 15px; font-weight: bold;")
 
 
 class SketchViewer(vpype_viewer.QtViewer):
