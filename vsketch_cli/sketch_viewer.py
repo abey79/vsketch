@@ -20,7 +20,13 @@ from .config_widget import ConfigWidget
 from .param_widget import ParamsWidget
 from .seed_widget import SeedWidget
 from .threads import DocumentSaverThread, FileWatcherThread, SketchRunnerThread
-from .utils import canonical_name, find_unique_path, get_config_path, load_sketch_class
+from .utils import (
+    canonical_name,
+    find_unique_path,
+    get_config_path,
+    load_sketch_class,
+    params_to_json,
+)
 
 
 class StatusLabel(QLabel):
@@ -185,12 +191,11 @@ class SketchViewer(vpype_viewer.QtViewer):
         self._sketch.ensure_finalized()
 
         # launch saving process in a thread
-        params = dict(__seed__=self._sketch.vsk.random_seed, **self._sketch.param_set)
         thread = DocumentSaverThread(
             path,
             self._sketch.vsk.document,
             self,
-            source=f"Vsketch with params {params}",
+            source=params_to_json(self._sketch.param_set, self._sketch.vsk.random_seed),
             post_finalize=self._sketch.post_finalize,
             sketch_vsk=self._sketch._vsk,
         )

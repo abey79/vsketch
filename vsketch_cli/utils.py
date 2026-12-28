@@ -5,6 +5,7 @@ import pathlib
 import sys
 import traceback
 from runpy import run_path
+from typing import Any
 
 import click
 
@@ -89,3 +90,10 @@ def load_config(path: pathlib.Path) -> dict[str, vsketch.ParamType]:
     with open(path) as fp:
         param_set = json.load(fp)
     return param_set
+
+
+def params_to_json(param_set: dict[str, Any], seed: int) -> str:
+    """Serialize parameters and seed in the format used by configuration files."""
+    # Values unknown to JSON (e.g. NumPy integers) are stored as strings, which are converted
+    # back to the parameter's type when loaded.
+    return json.dumps({"__seed__": seed, **param_set}, default=str)

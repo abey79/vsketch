@@ -87,6 +87,9 @@ If configurations have been saved using ``vsk run``, they can be used for export
 
     $ vsk save --config my_config my_project
 
+The parameters and seed are stored as JSON in the ``dc:source`` metadata of the SVG, both by ``vsk save`` and by the
+"like" button. To reproduce a drawing, copy this JSON to a file and pass its path to ``--config``.
+
 
 Shortcuts
 ---------

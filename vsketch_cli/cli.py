@@ -18,6 +18,7 @@ from .utils import (
     get_config_path,
     load_config,
     load_sketch_class,
+    params_to_json,
     print_error,
     print_info,
 )
@@ -394,7 +395,6 @@ def save(
     # load configuration
     param_set: dict[str, vsketch.ParamType] = {}
     config_postfix = ""
-    cmd_line_config_ext = ""
     if config is not None:
         config_path = pathlib.Path(config)
         if not config_path.exists():
@@ -403,7 +403,6 @@ def save(
         if config_path.exists():
             param_set = load_config(config_path)
             config_postfix = "_" + config_path.stem
-            cmd_line_config_ext = f"-c {config_path} "
         else:
             print_error("Config file not found: ", str(config_path))
 
@@ -462,7 +461,6 @@ def save(
         # apply parameters
         sketch_params = sketch_class.get_params()
         param_name_ext = ""
-        cmd_line_param_ext = ""
         for spec, value in zip(param_specs, param_values):
             if spec.name not in sketch_params:
                 raise click.BadParameter(f"parameter '{spec.name}' not found in sketch")
@@ -472,7 +470,6 @@ def save(
                     f"value '{value}' incompatible with parameter '{spec.name}'"
                 )
             param_name_ext += "_" + spec.name + "_" + str(sketch_params[spec.name].value)
-            cmd_line_param_ext += f"-p {spec.name} {str(sketch_params[spec.name].value)} "
 
         output_name = cast(str, name)
         output_name += param_name_ext
@@ -489,15 +486,13 @@ def save(
             raise click.Abort()
 
         doc = sketch.vsk.document
+        source_string = params_to_json(sketch.param_set, seed)
         with open(output_file, "w") as fp:
             try:
                 path_to_print = str(output_file.relative_to(current_directory))
             except ValueError:
                 path_to_print = str(output_file)
             print_info("Exporting SVG: ", path_to_print)
-            source_string = (
-                f"vsk save -s {seed} {cmd_line_config_ext}{cmd_line_param_ext}{path}"
-            )
             vp.write_svg(
                 fp,
                 doc,
