@@ -88,7 +88,11 @@ If configurations have been saved using ``vsk run``, they can be used for export
     $ vsk save --config my_config my_project
 
 The parameters and seed are stored as JSON in the ``dc:source`` metadata of the SVG, both by ``vsk save`` and by the
-"like" button. To reproduce a drawing, copy this JSON to a file and pass its path to ``--config``.
+"like" button. To reuse them, copy this JSON to a file and pass its path to ``--config``. If you copy it from a text
+editor, replace XML entities such as ``&amp;`` and ``&quot;`` with the corresponding characters.
+
+If the sketch calls :meth:`Vsketch.randomSeed <vsketch.Vsketch.randomSeed>`, the "like" button stores that seed instead
+of the one set in the viewer, so the drawing may not be reproduced exactly.
 
 
 Shortcuts
