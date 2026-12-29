@@ -16,6 +16,8 @@ EXAMPLE_PATHS = sorted(
 # Examples whose geometry is not compared to a snapshot.
 NO_SNAPSHOT = {
     "quick_draw",  # depends on downloaded data
+    "hidden_line_removal",  # depends on whether the occult plug-in is installed
+    "shape_pixel",  # its number of points depends on rounding errors
     # the snapshot would be larger than 300 kB
     "bezier_bugs",
     "noise_bezier",
