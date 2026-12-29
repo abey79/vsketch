@@ -48,11 +48,13 @@ You can run the tests with the following command:
 uv run just test
 ```
 
-Some tests compare the geometry of sketches to the SVG files in `tests/snapshots`. When one of them fails, the actual output is saved in `test_report_snapshots`. If the change is intended, or after adding such a test, update the snapshots and review them before committing:
+Some tests compare the geometry of sketches to the SVG files in `tests/snapshots`. When one of them fails, the actual output is saved in `test_report_snapshots` (CI uploads it as an artifact). If the change is intended, or after adding such a test, update the snapshots and review them before committing:
 
 ```bash
 uv run just test --store-snapshots
 ```
+
+Tests whose snapshot was just stored are reported as skipped: run them again to check that they pass. When renaming or removing such a test, delete its old snapshot.
 
 
 ## Formatting and linting
