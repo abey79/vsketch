@@ -59,3 +59,11 @@ jobs:
     - name: Pytest
       run: |
         uv run --no-sync pytest --runslow
+
+    - name: Upload the output that does not match the snapshots
+      if: failure()
+      uses: actions/upload-artifact@v7
+      with:
+        name: snapshots-${{ matrix.os }}-${{ matrix.python-version }}
+        path: test_report_snapshots/
+        if-no-files-found: ignore

@@ -50,6 +50,7 @@ coverage.xml
 *.py,cover
 .hypothesis/
 .pytest_cache/
+test_report_snapshots/
 
 # Translations
 *.mo

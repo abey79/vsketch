@@ -7,7 +7,7 @@
 - `vsketch/`: the public API used to write sketches (`Vsketch`, `Shape`, `SketchClass`, `Param`).
 - `vsketch_cli/`: the `vsk` command-line tool, including the interactive viewer (PySide6), which extends the one from *vpype*.
 - `examples/`: example sketches, run by the test suite (`tests/test_examples.py`).
-- `tests/`: pytest suite. The viewer is not covered.
+- `tests/`: pytest suite. The viewer is not covered. Tests using the `assert_snapshot` fixture compare geometry to `tests/snapshots/`: only update a snapshot if its change is intended.
 - `docs/`: Sphinx documentation, built with warnings treated as errors on Read the Docs. The API reference is generated from the docstrings in `vsketch/`.
 
 ## Commands
