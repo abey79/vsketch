@@ -20,7 +20,7 @@ jobs:
   # ----------------------------------------
   lint-tests:
     strategy:
-      fail-fast: true
+      fail-fast: false  # to tell which platforms a failure affects
       matrix:
         # oldest supported and recommended versions only (see AGENTS.md)
         python-version: ['3.12', '3.13']
