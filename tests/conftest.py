@@ -39,7 +39,8 @@ def pytest_configure(config):
     config.addinivalue_line("markers", "slow: mark test as slow to run")
 
     # snapshots reported by an earlier run may be outdated
-    shutil.rmtree(SNAPSHOT_REPORT_DIR, ignore_errors=True)
+    if not config.option.collectonly:
+        shutil.rmtree(SNAPSHOT_REPORT_DIR, ignore_errors=True)
 
 
 def pytest_collection_modifyitems(config, items):
@@ -96,6 +97,7 @@ def assert_snapshot(
     """Compare the geometry of a sketch to a stored snapshot.
 
     The order of the paths and of their points matters, but not the colors and other metadata.
+    Use it once per test, as the snapshot is named after the test.
 
     Use `just test --store-snapshots` to save the snapshots that are missing or do not match,
     and review them before committing: they are regular SVG files.
@@ -104,6 +106,10 @@ def assert_snapshot(
     ref_path = SNAPSHOT_DIR / name
 
     def _assert_snapshot(vsk: vsketch.Vsketch) -> None:
+        # SVG files cannot represent these, so they would be missed
+        for layer in vsk.document.layers.values():
+            assert all(np.isfinite(line).all() for line in layer), "non-finite coordinates"
+
         path = tmp_path / name
         vsk.save(str(path))
 
