@@ -20,7 +20,7 @@ jobs:
   # ----------------------------------------
   lint-tests:
     strategy:
-      fail-fast: true
+      fail-fast: false  # to tell which platforms a failure affects
       matrix:
         # oldest supported and recommended versions only (see AGENTS.md)
         python-version: ['3.12', '3.13']
@@ -59,3 +59,11 @@ jobs:
     - name: Pytest
       run: |
         uv run --no-sync pytest --runslow
+
+    - name: Upload the output that does not match the snapshots
+      if: failure()
+      uses: actions/upload-artifact@v7
+      with:
+        name: snapshots-${{ matrix.os }}-${{ matrix.python-version }}
+        path: test_report_snapshots/
+        if-no-files-found: ignore
